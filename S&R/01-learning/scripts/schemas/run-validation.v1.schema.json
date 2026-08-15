@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run-validation.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "valid", "require_ready", "policy_version", "errors", "input_digest", "decision_status", "decision_digest"],
+  "properties": {
+    "schema_version": {"const": "run-validation.v1"},
+    "valid": {"type": "boolean"},
+    "require_ready": {"type": "boolean"},
+    "policy_version": {"const": "01-learning-recommendation.v1"},
+    "errors": {"type": "array", "items": {"type": "string"}},
+    "input_digest": {"type": ["string", "null"]},
+    "decision_status": {"type": ["string", "null"]},
+    "decision_digest": {"type": ["string", "null"]}
+  }
+}

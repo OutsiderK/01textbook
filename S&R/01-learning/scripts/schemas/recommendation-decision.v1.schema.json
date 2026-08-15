@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "recommendation-decision.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "policy_version", "request_id", "input_files", "input_digest", "decision_status", "search_ready", "semantic_review", "weights", "main", "supplements", "supplement_budget_hours", "remaining_gaps", "scorecards"],
+  "properties": {
+    "schema_version": {"const": "recommendation-decision.v1"},
+    "policy_version": {"const": "01-learning-recommendation.v1"},
+    "request_id": {"type": "string", "minLength": 1},
+    "input_files": {"type": "array", "items": {"type": "string"}},
+    "input_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "decision_status": {"enum": ["draft_pending_review", "ready_for_user_confirmation", "needs_search_or_scope_change"]},
+    "search_ready": {"type": "boolean"},
+    "semantic_review": {"type": "object"},
+    "weights": {"type": "object", "additionalProperties": {"type": "number"}},
+    "main": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["candidate_id", "title", "canonical_url", "qualification", "qualification_failures", "robust_score", "coverage", "required_hours", "route_summary", "tie_pool", "selection_indifference_band", "robust_score_gap_to_best_alternative"],
+          "properties": {
+            "candidate_id": {"type": "string"}, "title": {"type": "string"}, "canonical_url": {"type": "string"},
+            "qualification": {"enum": ["qualified", "conditional", "none"]},
+            "qualification_failures": {"type": "array", "items": {"type": "string"}},
+            "robust_score": {"type": "number"}, "coverage": {"type": "number"},
+            "required_hours": {"type": "number"}, "route_summary": {"type": "string"},
+            "tie_pool": {"type": "array", "items": {"type": "string"}},
+            "selection_indifference_band": {"type": "number", "minimum": 0},
+            "robust_score_gap_to_best_alternative": {"type": ["number", "null"]}
+          }
+        }
+      ]
+    },
+    "supplements": {"type": "array", "items": {"type": "object"}},
+    "supplement_budget_hours": {"type": "number", "minimum": 0},
+    "remaining_gaps": {"type": "array", "items": {"type": "object"}},
+    "scorecards": {"type": "array", "minItems": 1, "items": {"type": "object"}}
+  }
+}

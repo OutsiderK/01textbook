@@ -1,0 +1,641 @@
+{
+  "$schema": "./knowledge-structure.schema.json",
+  "schema_version": "knowledge-structure.v1",
+  "project_id": "example-cache-course",
+  "basis": {
+    "learning_contract_ref": "../learning-brief.json",
+    "learning_contract_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "source_handoff_ref": "../handoff.json"
+  },
+  "sources": [
+    {
+      "id": "source.cache.primary",
+      "role": "primary",
+      "kind": "pdf",
+      "title": "示例主教材（虚构）",
+      "uri": "sources/cache-primary.pdf",
+      "fingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "locator_scheme": "pdf_page",
+      "version": "example-edition",
+      "limitations": []
+    },
+    {
+      "id": "source.cache.supplement",
+      "role": "supplementary",
+      "kind": "ppt",
+      "title": "示例补充课件（虚构）",
+      "uri": "sources/cache-supplement.pdf",
+      "fingerprint": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "locator_scheme": "ppt_slide",
+      "version": "example-version",
+      "limitations": []
+    }
+  ],
+  "core_points": [
+    {
+      "id": "core.cache.mapping",
+      "title": "Cache 映射",
+      "aliases": [
+        "Cache 地址映射"
+      ],
+      "guiding_question": "一个主存块可以放入 Cache 的哪些行？",
+      "summary": "Cache 映射用不同的放置约束，在定位成本、标记比较成本、冲突概率和替换自由度之间取舍。",
+      "scope": {
+        "includes": [
+          "映射问题的定义",
+          "直接映射、全相联和组相联的放置规则",
+          "三种方式的比较与权衡"
+        ],
+        "excludes": [
+          "命中后如何读取数据",
+          "写策略",
+          "具体替换算法的完整设计"
+        ]
+      },
+      "secondary_ids": [
+        "secondary.cache.mapping.problem",
+        "secondary.cache.mapping.direct",
+        "secondary.cache.mapping.fully-associative",
+        "secondary.cache.mapping.set-associative",
+        "secondary.cache.mapping.tradeoff"
+      ],
+      "goal_refs": [
+        "goal.compare-cache-mapping"
+      ],
+      "status": "ready",
+      "source_ids": [
+        "source.cache.primary",
+        "source.cache.supplement"
+      ],
+      "classification_rationale": "五个次级知识点共同回答主存块可放在哪里以及不同放置约束为何形成不同权衡；该集合适合在主线中作为一个整体排序。"
+    }
+  ],
+  "secondary_points": [
+    {
+      "id": "secondary.cache.mapping.problem",
+      "core_id": "core.cache.mapping",
+      "title": "映射问题与地址定位",
+      "aliases": [],
+      "summary": "映射规则规定主存块的候选 Cache 行，并决定地址中用于定位和比较的字段。",
+      "facet_type": "definition",
+      "detail_ids": [
+        "detail.cache.mapping.problem-definition"
+      ],
+      "status": "ready",
+      "source_ids": [
+        "source.cache.primary"
+      ],
+      "classification_rationale": "它定义全部映射变体共同解决的问题，是理解具体算法的局部前提，但无需独立承担全局主线节点。"
+    },
+    {
+      "id": "secondary.cache.mapping.direct",
+      "core_id": "core.cache.mapping",
+      "title": "直接映射",
+      "aliases": [],
+      "summary": "每个主存块只能映射到一个确定的 Cache 行。",
+      "facet_type": "variant",
+      "detail_ids": [
+        "detail.cache.mapping.direct-rule"
+      ],
+      "status": "ready",
+      "source_ids": [
+        "source.cache.primary"
+      ],
+      "classification_rationale": "它是映射问题的一种完整放置策略，需要独立讲清规则和地址解释，但仍属于同一映射中心问题。"
+    },
+    {
+      "id": "secondary.cache.mapping.fully-associative",
+      "core_id": "core.cache.mapping",
+      "title": "全相联映射",
+      "aliases": [
+        "全相连映射"
+      ],
+      "summary": "一个主存块可以放入 Cache 的任意一行。",
+      "facet_type": "variant",
+      "detail_ids": [
+        "detail.cache.mapping.fully-associative-rule"
+      ],
+      "status": "ready",
+      "source_ids": [
+        "source.cache.primary"
+      ],
+      "classification_rationale": "它与直接映射形成放置自由度的另一端，是理解映射权衡所需的独立变体。"
+    },
+    {
+      "id": "secondary.cache.mapping.set-associative",
+      "core_id": "core.cache.mapping",
+      "title": "组相联映射",
+      "aliases": [
+        "组相连映射"
+      ],
+      "summary": "一个主存块映射到唯一的一组，但可放入该组中的任意一行。",
+      "facet_type": "variant",
+      "detail_ids": [
+        "detail.cache.mapping.set-rule-and-example"
+      ],
+      "status": "ready",
+      "source_ids": [
+        "source.cache.primary"
+      ],
+      "classification_rationale": "它组合了固定组定位和组内自由放置，需要作为第三种变体单独展开。"
+    },
+    {
+      "id": "secondary.cache.mapping.tradeoff",
+      "core_id": "core.cache.mapping",
+      "title": "映射方式的比较与权衡",
+      "aliases": [],
+      "summary": "三种映射方式在查找成本、比较器数量、冲突概率和替换自由度上存在系统差异。",
+      "facet_type": "comparison",
+      "detail_ids": [
+        "detail.cache.mapping.comparison-table"
+      ],
+      "status": "ready",
+      "source_ids": [
+        "source.cache.supplement"
+      ],
+      "classification_rationale": "它不是第四种映射算法，而是整合三个变体并支撑理解的比较面。"
+    }
+  ],
+  "details": [
+    {
+      "id": "detail.cache.mapping.problem-definition",
+      "secondary_id": "secondary.cache.mapping.problem",
+      "related_secondary_ids": [],
+      "title": "映射规则决定候选行与地址解释",
+      "kind": "definition",
+      "semantic_capture": "主存容量通常大于 Cache，同一时刻只有部分主存块驻留在 Cache。映射规则首先限定一个主存块可以占用哪些 Cache 行，查找逻辑再利用地址字段确定候选位置并核对标记。",
+      "content_blocks": [
+        {
+          "kind": "text",
+          "fidelity": "faithful_reconstruction",
+          "content": "映射问题不是判断数据是否命中本身，而是先规定每个主存块允许出现的 Cache 位置集合；候选集合的大小会影响后续定位和标记比较。"
+        }
+      ],
+      "must_preserve": [
+        {
+          "item": "映射规则规定主存块的候选 Cache 行",
+          "aliases": [],
+          "role": "definition"
+        },
+        {
+          "item": "候选位置定位与标记核对是两个相关但不同的动作",
+          "aliases": [],
+          "role": "distinction"
+        }
+      ],
+      "provenance": [
+        {
+          "source_id": "source.cache.primary",
+          "locator": {
+            "type": "pdf_page",
+            "value": "p.87",
+            "region": "映射方式小节开头"
+          },
+          "capture_mode": "text",
+          "evidence_role": "defines"
+        }
+      ],
+      "capture_status": "complete",
+      "uncertainties": [],
+      "retention_reasons": [
+        "定义核心问题",
+        "支撑三个映射变体的共同入口"
+      ]
+    },
+    {
+      "id": "detail.cache.mapping.direct-rule",
+      "secondary_id": "secondary.cache.mapping.direct",
+      "related_secondary_ids": [
+        "secondary.cache.mapping.tradeoff"
+      ],
+      "title": "直接映射的行号规则和冲突示例",
+      "kind": "example",
+      "semantic_capture": "直接映射把每个主存块限制在唯一的 Cache 行，常用关系是行号等于主存块号对 Cache 行数取模。因而相隔 Cache 行数整数倍的主存块会竞争同一行，即使其他行空闲也不能改放。",
+      "content_blocks": [
+        {
+          "kind": "formula",
+          "fidelity": "structured_transcription",
+          "content": "cache_line = memory_block mod cache_line_count",
+          "structure_kind": "formula",
+          "data": {
+            "variables": {
+              "cache_line": "唯一候选 Cache 行号",
+              "memory_block": "主存块号",
+              "cache_line_count": "Cache 总行数"
+            },
+            "assumptions": [
+              "Cache 按等长行组织"
+            ]
+          }
+        },
+        {
+          "kind": "example",
+          "fidelity": "faithful_reconstruction",
+          "structure_kind": "case_steps",
+          "data": {
+            "given": "Cache 有 8 行，比较主存块 3 与主存块 11。",
+            "steps": [
+              "3 mod 8 = 3",
+              "11 mod 8 = 3"
+            ],
+            "result": "两个主存块只能竞争 Cache 第 3 行。",
+            "takeaway": "直接映射可能产生位置冲突。"
+          }
+        }
+      ],
+      "must_preserve": [
+        {
+          "item": "唯一候选行",
+          "aliases": [],
+          "role": "placement_constraint"
+        },
+        {
+          "item": "主存块号对 Cache 行数取模",
+          "aliases": [
+            "取模关系"
+          ],
+          "role": "formula"
+        },
+        {
+          "item": "空闲行不能消除固定位置冲突",
+          "aliases": [],
+          "role": "consequence"
+        }
+      ],
+      "provenance": [
+        {
+          "source_id": "source.cache.primary",
+          "locator": {
+            "type": "pdf_page",
+            "value": "p.88",
+            "region": "直接映射公式与随后的示例"
+          },
+          "capture_mode": "mixed",
+          "evidence_role": "illustrates"
+        }
+      ],
+      "capture_status": "complete",
+      "uncertainties": [],
+      "retention_reasons": [
+        "保留算法规则",
+        "保留可复用计算例",
+        "解释冲突来源"
+      ]
+    },
+    {
+      "id": "detail.cache.mapping.fully-associative-rule",
+      "secondary_id": "secondary.cache.mapping.fully-associative",
+      "related_secondary_ids": [
+        "secondary.cache.mapping.tradeoff"
+      ],
+      "title": "全相联的任意行放置与并行比较",
+      "kind": "mechanism",
+      "semantic_capture": "全相联映射允许任意主存块进入任意 Cache 行，因此放置冲突最少；查找时却需要把请求标记与各行标记进行相联比较，硬件比较成本较高，并且装入时需要选择被替换行。",
+      "content_blocks": [
+        {
+          "kind": "text",
+          "fidelity": "faithful_reconstruction",
+          "content": "放置自由度从唯一行扩大为全部行，代价是需要更广泛的标记比较和替换选择。"
+        }
+      ],
+      "must_preserve": [
+        {
+          "item": "任意行放置",
+          "aliases": [],
+          "role": "placement_constraint"
+        },
+        {
+          "item": "需要相联标记比较",
+          "aliases": [],
+          "role": "lookup_cost"
+        },
+        {
+          "item": "需要选择替换行",
+          "aliases": [],
+          "role": "replacement_requirement"
+        }
+      ],
+      "provenance": [
+        {
+          "source_id": "source.cache.primary",
+          "locator": {
+            "type": "pdf_page",
+            "value": "p.89"
+          },
+          "capture_mode": "text",
+          "evidence_role": "explains"
+        }
+      ],
+      "capture_status": "complete",
+      "uncertainties": [],
+      "retention_reasons": [
+        "解释放置自由度",
+        "保留硬件成本与替换要求"
+      ]
+    },
+    {
+      "id": "detail.cache.mapping.set-rule-and-example",
+      "secondary_id": "secondary.cache.mapping.set-associative",
+      "related_secondary_ids": [
+        "secondary.cache.mapping.tradeoff"
+      ],
+      "title": "组相联的组号规则、组内放置和四路示例",
+      "kind": "example",
+      "semantic_capture": "组相联把 Cache 划分为若干组。一个主存块通过取模映射到唯一组，但能放入该组任意一行；N 路组相联表示每组有 N 行。示例用四路组相联展示先求组号、再限定四个候选行的过程。",
+      "content_blocks": [
+        {
+          "kind": "formula",
+          "fidelity": "structured_transcription",
+          "content": "cache_set = memory_block mod cache_set_count",
+          "structure_kind": "formula",
+          "data": {
+            "variables": {
+              "cache_set": "唯一候选组号",
+              "memory_block": "主存块号",
+              "cache_set_count": "Cache 的组数"
+            }
+          }
+        },
+        {
+          "kind": "example",
+          "fidelity": "faithful_reconstruction",
+          "structure_kind": "case_steps",
+          "data": {
+            "given": "一个 16 行 Cache 采用四路组相联，因此共有 4 组；主存块号为 13。",
+            "steps": [
+              "13 mod 4 = 1，得到候选组 1",
+              "候选位置是组 1 内的四行"
+            ],
+            "result": "主存块 13 不能进入其他组，但可进入组 1 的任意一路。",
+            "takeaway": "组相联在固定定位与组内自由度之间折中。"
+          }
+        }
+      ],
+      "must_preserve": [
+        {
+          "item": "唯一候选组",
+          "aliases": [],
+          "role": "placement_constraint"
+        },
+        {
+          "item": "组内任意行",
+          "aliases": [],
+          "role": "placement_freedom"
+        },
+        {
+          "item": "N 路等于每组 N 行",
+          "aliases": [
+            "N-way set associative"
+          ],
+          "role": "terminology"
+        },
+        {
+          "item": "示例中先求组号再得到候选行",
+          "aliases": [],
+          "role": "step_order"
+        }
+      ],
+      "provenance": [
+        {
+          "source_id": "source.cache.primary",
+          "locator": {
+            "type": "pdf_page",
+            "value": "pp.90-91",
+            "region": "组相联定义、公式和四路示例"
+          },
+          "capture_mode": "mixed",
+          "evidence_role": "illustrates"
+        }
+      ],
+      "capture_status": "complete",
+      "uncertainties": [],
+      "retention_reasons": [
+        "保留算法规则",
+        "保留术语含义",
+        "保留完整计算例"
+      ]
+    },
+    {
+      "id": "detail.cache.mapping.comparison-table",
+      "secondary_id": "secondary.cache.mapping.tradeoff",
+      "related_secondary_ids": [
+        "secondary.cache.mapping.direct",
+        "secondary.cache.mapping.fully-associative",
+        "secondary.cache.mapping.set-associative"
+      ],
+      "title": "三种映射方式的比较表",
+      "kind": "table",
+      "semantic_capture": "补充课件用表格对比三种映射方式。直接映射的候选位置最少、定位简单但冲突较多；全相联的候选位置最多、冲突较少但比较和替换成本高；组相联位于两者之间。",
+      "content_blocks": [
+        {
+          "kind": "table",
+          "fidelity": "structured_transcription",
+          "structure_kind": "comparison_table",
+          "data": {
+            "headers": [
+              "方式",
+              "候选位置",
+              "标记比较",
+              "冲突倾向",
+              "替换选择"
+            ],
+            "rows": [
+              [
+                "直接映射",
+                "唯一行",
+                "单个候选",
+                "较高",
+                "无行选择"
+              ],
+              [
+                "全相联",
+                "任意行",
+                "全部行",
+                "较低",
+                "需要"
+              ],
+              [
+                "组相联",
+                "唯一组内任意行",
+                "组内各行",
+                "居中",
+                "组内需要"
+              ]
+            ]
+          },
+          "asset_ref": "assets/details/cache-mapping-comparison-slide12.png"
+        }
+      ],
+      "must_preserve": [
+        {
+          "item": "直接映射、全相联和组相联",
+          "aliases": [],
+          "role": "compared_objects"
+        },
+        {
+          "item": "候选位置、标记比较、冲突和替换",
+          "aliases": [],
+          "role": "comparison_dimensions"
+        },
+        {
+          "item": "组相联是两端之间的折中而非简单优胜者",
+          "aliases": [],
+          "role": "interpretation"
+        }
+      ],
+      "provenance": [
+        {
+          "source_id": "source.cache.supplement",
+          "locator": {
+            "type": "ppt_slide",
+            "value": "slide.12",
+            "region": "整页比较表"
+          },
+          "capture_mode": "visual",
+          "evidence_role": "illustrates"
+        }
+      ],
+      "capture_status": "complete",
+      "uncertainties": [],
+      "retention_reasons": [
+        "保留跨变体比较结构",
+        "适合后续表格或讲解载体",
+        "补充主教材未集中呈现的权衡"
+      ]
+    }
+  ],
+  "relation_hints": [
+    {
+      "id": "hint.cache.mapping.direct-requires-problem",
+      "from_id": "secondary.cache.mapping.direct",
+      "to_id": "secondary.cache.mapping.problem",
+      "type": "possible_prerequisite",
+      "basis": "source_implied",
+      "confidence": "high",
+      "detail_refs": [
+        "detail.cache.mapping.problem-definition",
+        "detail.cache.mapping.direct-rule"
+      ],
+      "note": "理解唯一候选行需要先理解映射规则限制候选位置这一共同问题。"
+    },
+    {
+      "id": "hint.cache.mapping.direct-contrasts-fully",
+      "from_id": "secondary.cache.mapping.direct",
+      "to_id": "secondary.cache.mapping.fully-associative",
+      "type": "contrasts",
+      "basis": "source_explicit",
+      "confidence": "high",
+      "detail_refs": [
+        "detail.cache.mapping.comparison-table"
+      ],
+      "note": "两者位于放置自由度和比较成本的两端。"
+    }
+  ],
+  "ingest_batches": [
+    {
+      "id": "ingest.cache.primary.001",
+      "source_id": "source.cache.primary",
+      "processed_scope": [
+        {
+          "type": "pdf_page",
+          "value": "pp.87-91"
+        }
+      ],
+      "unit_coverage": [
+        {
+          "locator": {
+            "type": "pdf_page",
+            "value": "p.87"
+          },
+          "disposition": "captured",
+          "detail_ids": [
+            "detail.cache.mapping.problem-definition"
+          ],
+          "reason": "保留映射问题定义。"
+        },
+        {
+          "locator": {
+            "type": "pdf_page",
+            "value": "p.88"
+          },
+          "disposition": "captured",
+          "detail_ids": [
+            "detail.cache.mapping.direct-rule"
+          ],
+          "reason": "保留直接映射规则和示例。"
+        },
+        {
+          "locator": {
+            "type": "pdf_page",
+            "value": "p.89"
+          },
+          "disposition": "captured",
+          "detail_ids": [
+            "detail.cache.mapping.fully-associative-rule"
+          ],
+          "reason": "保留全相联规则和成本解释。"
+        },
+        {
+          "locator": {
+            "type": "pdf_page",
+            "value": "pp.90-91"
+          },
+          "disposition": "captured",
+          "detail_ids": [
+            "detail.cache.mapping.set-rule-and-example"
+          ],
+          "reason": "两页共同构成语义完整的组相联定义、公式和例子。"
+        }
+      ],
+      "changes": {
+        "created_ids": [
+          "core.cache.mapping",
+          "secondary.cache.mapping.problem",
+          "secondary.cache.mapping.direct",
+          "secondary.cache.mapping.fully-associative",
+          "secondary.cache.mapping.set-associative",
+          "detail.cache.mapping.problem-definition",
+          "detail.cache.mapping.direct-rule",
+          "detail.cache.mapping.fully-associative-rule",
+          "detail.cache.mapping.set-rule-and-example"
+        ],
+        "augmented_ids": [],
+        "reclassified_ids": []
+      }
+    },
+    {
+      "id": "ingest.cache.supplement.001",
+      "source_id": "source.cache.supplement",
+      "processed_scope": [
+        {
+          "type": "ppt_slide",
+          "value": "slide.12"
+        }
+      ],
+      "unit_coverage": [
+        {
+          "locator": {
+            "type": "ppt_slide",
+            "value": "slide.12"
+          },
+          "disposition": "captured",
+          "detail_ids": [
+            "detail.cache.mapping.comparison-table"
+          ],
+          "reason": "视觉复核并转写三种映射方式的比较表。"
+        }
+      ],
+      "changes": {
+        "created_ids": [
+          "secondary.cache.mapping.tradeoff",
+          "detail.cache.mapping.comparison-table"
+        ],
+        "augmented_ids": [
+          "core.cache.mapping"
+        ],
+        "reclassified_ids": []
+      }
+    }
+  ],
+  "open_issues": []
+}

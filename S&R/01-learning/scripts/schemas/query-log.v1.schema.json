@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "query-log.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "search_status", "closure_checks", "landscape_exception", "queries"],
+  "properties": {
+    "schema_version": {"const": "query-log.v1"},
+    "request_id": {"$ref": "#/$defs/id"},
+    "search_status": {"enum": ["complete", "incomplete"]},
+    "closure_checks": {
+      "type": "object", "additionalProperties": false,
+      "required": ["spine_breadth_checked", "ecosystem_diversity_checked", "must_outcomes_searched", "critical_gaps_searched", "winner_disconfirmation_searched", "top_candidate_rechecked"],
+      "properties": {
+        "spine_breadth_checked": {"type": "boolean"},
+        "ecosystem_diversity_checked": {"type": "boolean"},
+        "must_outcomes_searched": {"type": "boolean"},
+        "critical_gaps_searched": {"type": "boolean"},
+        "winner_disconfirmation_searched": {"type": "boolean"},
+        "top_candidate_rechecked": {"type": "boolean"}
+      }
+    },
+    "landscape_exception": {"type": ["string", "null"]},
+    "queries": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "query", "tool", "ecosystem", "executed_at", "result_count", "selected_candidate_ids"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "query": {"type": "string", "minLength": 1},
+          "tool": {"type": "string", "minLength": 1},
+          "ecosystem": {"type": "string", "minLength": 1},
+          "executed_at": {"type": "string", "format": "date-time"},
+          "result_count": {"type": ["integer", "null"], "minimum": 0},
+          "selected_candidate_ids": {"type": "array", "items": {"$ref": "#/$defs/id"}}
+        }
+      }
+    }
+  },
+  "$defs": {"id": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9_.-]+$"}}
+}

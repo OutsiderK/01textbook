@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "semantic-review.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "input_digest", "reviewed_candidate_ids", "checks", "findings", "completed_at"],
+  "properties": {
+    "schema_version": {"const": "semantic-review.v1"},
+    "request_id": {"type": "string", "minLength": 1},
+    "input_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "reviewed_candidate_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "checks": {
+      "type": "object", "additionalProperties": false,
+      "required": ["winner_weakest_criterion_rechecked", "must_outcome_locators_rechecked", "access_version_hours_rechecked", "top_alternative_rejections_rechecked", "no_search_snippet_evidence"],
+      "properties": {
+        "winner_weakest_criterion_rechecked": {"type": "boolean"},
+        "must_outcome_locators_rechecked": {"type": "boolean"},
+        "access_version_hours_rechecked": {"type": "boolean"},
+        "top_alternative_rejections_rechecked": {"type": "boolean"},
+        "no_search_snippet_evidence": {"type": "boolean"}
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["candidate_id", "severity", "description", "resolved"],
+        "properties": {
+          "candidate_id": {"type": "string", "minLength": 1},
+          "severity": {"enum": ["low", "medium", "high", "critical"]},
+          "description": {"type": "string", "minLength": 1},
+          "resolved": {"type": "boolean"}
+        }
+      }
+    },
+    "completed_at": {"type": "string", "format": "date-time"}
+  }
+}

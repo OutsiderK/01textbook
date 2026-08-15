@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "knowledge-map.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "nodes", "edges"],
+  "properties": {
+    "schema_version": {"const": "knowledge-map.v1"},
+    "request_id": {"$ref": "#/$defs/id"},
+    "nodes": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "label", "kind", "outcome_id", "learner_status", "critical"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "label": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["outcome", "prerequisite", "concept"]},
+          "outcome_id": {"type": ["string", "null"]},
+          "learner_status": {"enum": ["mastered", "partial", "gap", "unknown"]},
+          "critical": {"type": "boolean"}
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["from", "to", "relation"],
+        "properties": {
+          "from": {"$ref": "#/$defs/id"},
+          "to": {"$ref": "#/$defs/id"},
+          "relation": {"const": "requires"}
+        }
+      }
+    }
+  },
+  "$defs": {"id": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9_.-]+$"}}
+}

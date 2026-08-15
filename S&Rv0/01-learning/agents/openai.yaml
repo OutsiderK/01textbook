@@ -1,0 +1,4 @@
+interface:
+  display_name: "01-Learning"
+  short_description: "按学习目标检索、核验并推荐可信的主线与最小补充资料"
+  default_prompt: "Use $01-learning to research and recommend one evidence-backed main learning resource plus a minimal supplement set for my goals."

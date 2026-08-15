@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "approval.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "decision_digest", "candidate_id", "route_summary", "approval_actor", "approval_text", "approved_at"],
+  "properties": {
+    "schema_version": {"const": "approval.v1"},
+    "request_id": {"type": "string", "minLength": 1},
+    "decision_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "candidate_id": {"type": "string", "minLength": 1},
+    "route_summary": {"type": "string", "minLength": 1},
+    "approval_actor": {"const": "user"},
+    "approval_text": {"type": "string", "minLength": 1},
+    "approved_at": {"type": "string", "format": "date-time"}
+  }
+}

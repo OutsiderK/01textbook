@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "candidate-catalog.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "candidates"],
+  "properties": {
+    "schema_version": {"const": "candidate-catalog.v1"},
+    "request_id": {"$ref": "#/$defs/id"},
+    "candidates": {
+      "type": "array", "minItems": 1,
+      "items": {"$ref": "#/$defs/candidate"}
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9_.-]+$"},
+    "strings": {"type": "array", "items": {"type": "string"}},
+    "refs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id"}},
+    "score": {
+      "type": "object", "additionalProperties": false,
+      "required": ["score", "confidence", "evidence_refs", "rationale"],
+      "properties": {
+        "score": {"type": "integer", "minimum": 0, "maximum": 4},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "evidence_refs": {"$ref": "#/$defs/refs"},
+        "rationale": {"type": "string", "minLength": 1}
+      }
+    },
+    "gate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["value", "evidence_refs", "rationale"],
+      "properties": {
+        "value": {"type": "boolean"},
+        "evidence_refs": {"$ref": "#/$defs/refs"},
+        "rationale": {"type": "string", "minLength": 1}
+      }
+    },
+    "candidate": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "id", "title", "canonical_url", "authors", "publisher", "edition", "publication_date",
+        "last_updated", "resource_type", "ecosystem", "languages", "intended_level", "required_hours",
+        "supplement_hours", "route_summary", "access", "accessibility_features", "license", "provenance",
+        "gates", "outcome_coverage", "prerequisite_support", "feature_support", "criteria", "downstream",
+        "risks", "support_roles"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "title": {"type": "string", "minLength": 1},
+        "canonical_url": {"type": "string", "format": "uri"},
+        "authors": {"$ref": "#/$defs/strings"},
+        "publisher": {"type": ["string", "null"]},
+        "edition": {"type": ["string", "null"]},
+        "publication_date": {"type": ["string", "null"]},
+        "last_updated": {"type": ["string", "null"]},
+        "resource_type": {"type": "string", "minLength": 1},
+        "ecosystem": {"type": "string", "minLength": 1},
+        "languages": {"$ref": "#/$defs/strings"},
+        "intended_level": {"type": "string", "minLength": 1},
+        "required_hours": {"type": "number", "exclusiveMinimum": 0},
+        "supplement_hours": {"type": "number", "minimum": 0},
+        "route_summary": {"type": "string", "minLength": 1},
+        "access": {
+          "type": "object", "additionalProperties": false,
+          "required": ["learner_access", "audit_access", "price", "currency", "account_required", "region_limits", "offline"],
+          "properties": {
+            "learner_access": {"enum": ["verified", "unverified", "blocked"]},
+            "audit_access": {"enum": ["verified", "unverified", "blocked"]},
+            "price": {"type": ["number", "null"], "minimum": 0},
+            "currency": {"type": ["string", "null"]},
+            "account_required": {"type": "boolean"},
+            "region_limits": {"$ref": "#/$defs/strings"},
+            "offline": {"type": "boolean"}
+          }
+        },
+        "accessibility_features": {"$ref": "#/$defs/strings"},
+        "license": {
+          "type": "object", "additionalProperties": false,
+          "required": ["name", "url", "adaptation"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "url": {"type": ["string", "null"]},
+            "adaptation": {"enum": ["allowed", "restricted", "prohibited", "unknown"]}
+          }
+        },
+        "provenance": {
+          "type": "object", "additionalProperties": false,
+          "required": ["identity_verified", "official_or_primary", "verification_method"],
+          "properties": {
+            "identity_verified": {"$ref": "#/$defs/gate"},
+            "official_or_primary": {"type": "boolean"},
+            "verification_method": {"type": "string", "minLength": 1}
+          }
+        },
+        "gates": {
+          "type": "object", "additionalProperties": false,
+          "required": ["reachable", "inspectable", "hard_constraints_met", "no_known_critical_errors"],
+          "properties": {
+            "reachable": {"$ref": "#/$defs/gate"},
+            "inspectable": {"$ref": "#/$defs/gate"},
+            "hard_constraints_met": {"$ref": "#/$defs/gate"},
+            "no_known_critical_errors": {"$ref": "#/$defs/gate"}
+          }
+        },
+        "outcome_coverage": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["outcome_id", "depth", "confidence", "evidence_refs", "rationale"],
+            "properties": {
+              "outcome_id": {"$ref": "#/$defs/id"},
+              "depth": {"type": "integer", "minimum": 0, "maximum": 4},
+              "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+              "evidence_refs": {"$ref": "#/$defs/refs"},
+              "rationale": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "prerequisite_support": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["node_id", "status", "confidence", "evidence_refs", "rationale"],
+            "properties": {
+              "node_id": {"$ref": "#/$defs/id"},
+              "status": {"enum": ["covered", "partial", "missing", "unknown"]},
+              "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+              "evidence_refs": {"$ref": "#/$defs/refs"},
+              "rationale": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "feature_support": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["feature_id", "status", "confidence", "evidence_refs", "rationale"],
+            "properties": {
+              "feature_id": {"$ref": "#/$defs/id"},
+              "status": {"enum": ["full", "partial", "none", "unknown"]},
+              "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+              "evidence_refs": {"$ref": "#/$defs/refs"},
+              "rationale": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "criteria": {
+          "type": "object", "additionalProperties": false,
+          "required": ["learner_fit", "sequence_coherence", "practice_feedback", "authority_accuracy", "accessibility_usability", "currency_maintenance", "evidence_traceability", "modality_fit"],
+          "properties": {
+            "learner_fit": {"$ref": "#/$defs/score"},
+            "sequence_coherence": {"$ref": "#/$defs/score"},
+            "practice_feedback": {"$ref": "#/$defs/score"},
+            "authority_accuracy": {"$ref": "#/$defs/score"},
+            "accessibility_usability": {"$ref": "#/$defs/score"},
+            "currency_maintenance": {"$ref": "#/$defs/score"},
+            "evidence_traceability": {"$ref": "#/$defs/score"},
+            "modality_fit": {"$ref": "#/$defs/score"}
+          }
+        },
+        "downstream": {
+          "type": "object", "additionalProperties": false,
+          "required": ["spine_fit", "evidence_backbone_fit", "adaptation_fit"],
+          "properties": {
+            "spine_fit": {"$ref": "#/$defs/score"},
+            "evidence_backbone_fit": {"$ref": "#/$defs/score"},
+            "adaptation_fit": {"$ref": "#/$defs/score"}
+          }
+        },
+        "risks": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "severity", "resolved", "description", "evidence_refs"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "severity": {"enum": ["low", "medium", "high", "critical"]},
+              "resolved": {"type": "boolean"},
+              "description": {"type": "string", "minLength": 1},
+              "evidence_refs": {"$ref": "#/$defs/refs"}
+            }
+          }
+        },
+        "support_roles": {
+          "type": "array",
+          "items": {"enum": ["spine", "prerequisite", "practice", "reference", "visual", "lab"]}
+        }
+      }
+    }
+  }
+}

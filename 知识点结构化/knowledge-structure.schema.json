@@ -1,0 +1,722 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/01-learning/knowledge-structure.v1.schema.json",
+  "title": "01-Learning ingestion-time knowledge structure",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "basis",
+    "sources",
+    "core_points",
+    "secondary_points",
+    "details",
+    "relation_hints",
+    "ingest_batches",
+    "open_issues"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "knowledge-structure.v1"
+    },
+    "project_id": {
+      "$ref": "#/$defs/stable_id"
+    },
+    "basis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "learning_contract_ref",
+        "learning_contract_digest",
+        "source_handoff_ref"
+      ],
+      "properties": {
+        "learning_contract_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "learning_contract_digest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_handoff_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "core_points": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/core_point"
+      }
+    },
+    "secondary_points": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/secondary_point"
+      }
+    },
+    "details": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/detail"
+      }
+    },
+    "relation_hints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relation_hint"
+      }
+    },
+    "ingest_batches": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ingest_batch"
+      }
+    },
+    "open_issues": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/open_issue"
+      }
+    }
+  },
+  "$defs": {
+    "stable_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "nonempty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "string_list": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonempty_string"
+      },
+      "uniqueItems": true
+    },
+    "id_list": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stable_id"
+      },
+      "uniqueItems": true
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "pdf_page",
+            "ppt_slide",
+            "html_heading",
+            "url_fragment",
+            "code_lines",
+            "timestamp",
+            "other"
+          ]
+        },
+        "value": {
+          "$ref": "#/$defs/nonempty_string"
+        },
+        "region": {
+          "type": "string"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role",
+        "kind",
+        "title",
+        "uri",
+        "fingerprint",
+        "locator_scheme"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/stable_id"
+        },
+        "role": {
+          "enum": [
+            "primary",
+            "supplementary"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "pdf",
+            "ppt",
+            "html",
+            "code",
+            "video",
+            "other"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/nonempty_string"
+        },
+        "uri": {
+          "$ref": "#/$defs/nonempty_string"
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/nonempty_string"
+        },
+        "locator_scheme": {
+          "$ref": "#/$defs/nonempty_string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "limitations": {
+          "$ref": "#/$defs/string_list"
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "includes",
+        "excludes"
+      ],
+      "properties": {
+        "includes": {
+          "$ref": "#/$defs/string_list"
+        },
+        "excludes": {
+          "$ref": "#/$defs/string_list"
+        }
+      }
+    },
+    "core_point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "guiding_question",
+        "summary",
+        "scope",
+        "secondary_ids",
+        "goal_refs",
+        "status",
+        "source_ids",
+        "classification_rationale"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/stable_id"
+        },
+        "title": {
+          "$ref": "#/$defs/nonempty_string"
+        },
+        "aliases": {
+          "$ref": "#/$defs/string_list"
+        },
+        "guiding_question": {
+          "$ref": "#/$defs/nonempty_string"
+        },
+        "summary": {
+          "$ref": "#/$defs/nonempty_string"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "secondary_ids": {
+          "$ref": "#/$defs/id_list"
+        },
+        "goal_refs": {
+          "$ref": "#/$defs/id_list"
+        },
+        "status": {
+          "enum": [
+            "forming",
+            "ready"
+          ]
+        },
+        "source_ids": {
+          "$ref": "#/$defs/id_list"
+        },
+        "classification_rationale": {
+          "$ref": "#/$defs/nonempty_string"
+        }
+      }
+    },
+    "secondary_point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "core_id",
+        "title",
+        "summary",
+        "facet_type",
+        "detail_ids",
+        "status",
+        "source_ids",
+        "classification_rationale"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/stable_id"
+        },
+        "core_id": {
+          "$ref": "#/$defs/stable_id"
+        },
+        "title": {
+          "$ref": "#/$defs/nonempty_string"
+        },
+        "aliases": {
+          "$ref": "#/$defs/string_list"
+        },
+        "summary": {
+          "$ref": "#/$defs/nonempty_string"
+        },
+        "facet_type": {
+          "enum": [
+            "definition",
+            "mechanism",
+            "component",
+            "variant",
+            "procedure",
+            "comparison",
+            "boundary",
+            "application",
+            "misconception",
+            "other"
+          ]
+        },
+        "detail_ids": {
+          "$ref": "#/$defs/id_list"
+        },
+        "status": {
+          "enum": [
+            "forming",
+            "ready"
+          ]
+        },
+        "source_ids": {
+          "$ref": "#/$defs/id_list"
+        },
+        "classification_rationale": {
+          "$ref": "#/$defs/nonempty_string"
+        }
+      }
+    },
+    "content_block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "fidelity"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "text",
+            "quote",
+            "formula",
+            "code",
+            "figure",
+            "table",
+            "example",
+            "procedure",
+            "other"
+          ]
+        },
+        "fidelity": {
+          "enum": [
+            "verbatim",
+            "faithful_reconstruction",
+            "structured_transcription",
+            "semantic_description"
+          ]
+        },
+        "content": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object"
+        },
+        "asset_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "language": {
+          "type": "string"
+        },
+        "structure_kind": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "content"
+          ]
+        },
+        {
+          "required": [
+            "data"
+          ]
+        },
+        {
+          "required": [
+            "asset_ref"
+          ]
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "locator",
+        "capture_mode",
+        "evidence_role"
+      ],
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/stable_id"
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "capture_mode": {
+          "enum": [
+            "text",
+            "visual",
+            "mixed",
+            "manual"
+          ]
+        },
+        "evidence_role": {
+          "enum": [
+            "defines",
+            "supports",
+            "explains",
+            "illustrates",
+            "contextualizes",
+            "conflicts"
+          ]
+        }
+      }
+    },
+    "detail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "secondary_id",
+        "related_secondary_ids",
+        "title",
+        "kind",
+        "semantic_capture",
+        "content_blocks",
+        "must_preserve",
+        "provenance",
+        "capture_status",
+        "uncertainties",
+        "retention_reasons"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/stable_id"
+        },
+        "secondary_id": {
+          "$ref": "#/$defs/stable_id"
+        },
+        "related_secondary_ids": {
+          "$ref": "#/$defs/id_list"
+        },
+        "title": {
+          "$ref": "#/$defs/nonempty_string"
+        },
+        "kind": {
+          "enum": [
+            "definition",
+            "explanation",
+            "mechanism",
+            "rule",
+            "formula",
+            "derivation",
+            "procedure",
+            "code",
+            "figure",
+            "table",
+            "example",
+            "counterexample",
+            "comparison",
+            "boundary",
+            "pitfall",
+            "terminology",
+            "other"
+          ]
+        },
+        "semantic_capture": {
+          "$ref": "#/$defs/nonempty_string"
+        },
+        "content_blocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/content_block"
+          }
+        },
+        "must_preserve": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/preserve_item"
+          }
+        },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/provenance"
+          }
+        },
+        "capture_status": {
+          "enum": [
+            "complete",
+            "partial",
+            "blocked"
+          ]
+        },
+        "uncertainties": {
+          "$ref": "#/$defs/string_list"
+        },
+        "retention_reasons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonempty_string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "preserve_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "role"
+      ],
+      "properties": {
+        "item": {
+          "$ref": "#/$defs/nonempty_string"
+        },
+        "aliases": {
+          "$ref": "#/$defs/string_list"
+        },
+        "role": {
+          "$ref": "#/$defs/nonempty_string"
+        }
+      }
+    },
+    "relation_hint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "from_id",
+        "to_id",
+        "type",
+        "basis",
+        "confidence",
+        "detail_refs",
+        "note"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/stable_id"
+        },
+        "from_id": {
+          "$ref": "#/$defs/stable_id"
+        },
+        "to_id": {
+          "$ref": "#/$defs/stable_id"
+        },
+        "type": {
+          "enum": [
+            "possible_prerequisite",
+            "extends",
+            "contrasts",
+            "related",
+            "conflicts"
+          ]
+        },
+        "basis": {
+          "enum": [
+            "source_explicit",
+            "source_implied",
+            "model_inferred"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "detail_refs": {
+          "$ref": "#/$defs/id_list"
+        },
+        "note": {
+          "$ref": "#/$defs/nonempty_string"
+        }
+      }
+    },
+    "unit_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "locator",
+        "disposition",
+        "detail_ids",
+        "reason"
+      ],
+      "properties": {
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "disposition": {
+          "enum": [
+            "captured",
+            "duplicate",
+            "excluded",
+            "blocked"
+          ]
+        },
+        "detail_ids": {
+          "$ref": "#/$defs/id_list"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "batch_changes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "created_ids",
+        "augmented_ids",
+        "reclassified_ids"
+      ],
+      "properties": {
+        "created_ids": {
+          "$ref": "#/$defs/id_list"
+        },
+        "augmented_ids": {
+          "$ref": "#/$defs/id_list"
+        },
+        "reclassified_ids": {
+          "$ref": "#/$defs/id_list"
+        }
+      }
+    },
+    "ingest_batch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source_id",
+        "processed_scope",
+        "unit_coverage",
+        "changes"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/stable_id"
+        },
+        "source_id": {
+          "$ref": "#/$defs/stable_id"
+        },
+        "processed_scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        },
+        "unit_coverage": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/unit_coverage"
+          }
+        },
+        "changes": {
+          "$ref": "#/$defs/batch_changes"
+        }
+      }
+    },
+    "open_issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "object_ids",
+        "description",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/stable_id"
+        },
+        "type": {
+          "enum": [
+            "missing_visual_review",
+            "source_conflict",
+            "uncertain_classification",
+            "incomplete_capture",
+            "source_gap",
+            "other"
+          ]
+        },
+        "object_ids": {
+          "$ref": "#/$defs/id_list"
+        },
+        "description": {
+          "$ref": "#/$defs/nonempty_string"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "resolved"
+          ]
+        }
+      }
+    }
+  }
+}

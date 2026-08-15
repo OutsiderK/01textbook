@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence-ledger.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "records"],
+  "properties": {
+    "schema_version": {"const": "evidence-ledger.v1"},
+    "request_id": {"$ref": "#/$defs/id"},
+    "records": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "candidate_id", "url", "locator", "claim", "observation_type", "observed_at"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "candidate_id": {"$ref": "#/$defs/id"},
+          "url": {"type": "string", "format": "uri"},
+          "locator": {"type": "string", "minLength": 1},
+          "claim": {"type": "string", "minLength": 1},
+          "observation_type": {
+            "enum": ["direct_inspection", "publisher_metadata", "creator_statement", "syllabus_or_toc", "sample_content", "assessment_sample", "license", "access_check", "errata", "independent_review", "other"]
+          },
+          "observed_at": {"type": "string", "format": "date-time"}
+        }
+      }
+    }
+  },
+  "$defs": {"id": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9_.-]+$"}}
+}
